@@ -1,3 +1,3 @@
 # Lexi Notes
 
-Public runtime source for a personal PWA. Private operational documentation is maintained outside this repository.
+Retired. Notes is available in Lexi Travel.

@@ -1,0 +1,29 @@
+name: Verify retired Notes
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  retirement-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: node scripts/check-version.cjs
+      - run: node tests/retirement.cjs
+  live-byte-parity:
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    needs: retirement-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: |
+          for i in $(seq 1 18); do
+            if node scripts/check-version.cjs --live; then exit 0; fi
+            sleep 10
+          done
+          exit 1
