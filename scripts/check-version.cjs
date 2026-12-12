@@ -11,6 +11,7 @@ assert.equal((html.match(/id="appVersion"/g)||[]).length,1,'Exactly one visible 
 assert(html.includes('data-version="'+release.version+'"'),'Visible version mismatch');
 assert(worker.includes('// App version: '+release.version),'Worker version mismatch');
 const files=[[release.html,release.url],[release.worker,new URL('sw.js',release.url).href]];
+if(release.repository.endsWith('/lexi-notes'))files.push(['retired.js',new URL('retired.js',release.url).href]);
 if(release.repository.endsWith('/lexi-spend'))files.push(['v2/app.js',new URL('app.js',release.url).href]);
 if(process.argv.includes('--live'))(async()=>{
  for(const [file,url]of files){
